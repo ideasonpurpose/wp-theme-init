@@ -29,27 +29,27 @@
   },
   "require-dev": {
     "ideasonpurpose/wp-test-stubs": "dev-main",
-    "php-stubs/wordpress-stubs": "^6",
+    "php-stubs/wordpress-stubs": "^7",
     "phpunit/phpunit": "^13.0"
   },
   "archive": {
     "exclude": [
       "/.git*",
+      "/.vscode",
       "/tests",
+      "AGENTS.md",
       "CHANGELOG.md",
+      "biome.json",
       "docker-compose.yml",
       "package*",
-      "phpunit.xml"
+      "phpunit.xml",
+      "pnpm-lock.yaml"
     ]
   },
-  "repositories": {
-    "ideasonpurpose/wp-theme-i18n": {
-      "type": "vcs",
-      "url": "https://github.com/ideasonpurpose/wp-theme-i18n.git"
-    },
-    "0": {
+  "repositories": [
+    {
       "type": "git",
       "url": "https://github.com/ideasonpurpose/wp-test-stubs"
     }
-  }
+  ]
 }

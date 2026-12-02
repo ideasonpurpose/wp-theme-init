@@ -125,6 +125,11 @@ class ThemeInit
          */
         new ThemeInit\Extras\PatternCategory();
 
+        /**
+         * Replace /placeholder/{pool} tokens in block patterns with rotating images
+         */
+        new ThemeInit\Extras\BlockPatternPlaceholderImages();
+
         // @codeCoverageIgnoreStart
         if (class_exists('Kint')) {
             /** @disregard P1014 "undefined property '$enabled_mode'" **/

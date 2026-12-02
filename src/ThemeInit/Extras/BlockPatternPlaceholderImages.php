@@ -5,10 +5,6 @@ namespace IdeasOnPurpose\ThemeInit\Extras;
 /**
  * Replaces /placeholder/{pool} tokens in block patterns with rotating images.
  *
- * Instantiate from functions.php:
- *
- *      new BlockPatternPlaceholderImages();
- *
  * On GET /wp/v2/block-patterns/patterns, replaces tokens with rotating images
  * from named pools so each pattern instance can show different images.
  *

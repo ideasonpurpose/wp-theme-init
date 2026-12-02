@@ -50,6 +50,16 @@ A common baseline of repeated functions, filters and actions used across our Wor
 
   The theme's name is its directory without any version suffix, matching `name` in package.json. Get it with `ThemeInit::themeName()`; a versioned snapshot like `iop-client-1.2.3` returns `iop-client`.
 
+- **Block Pattern Placeholder Images**<br>
+  Block patterns can display shuffled placeholder images by using `/placeholder/{pool}` tokens for `url` and image `src`. Repeat a placeholder image by appending `?repeat` to the token; the next placeholder from the same pool will be a duplicate. (Required for Cover blocks).
+
+  ```html
+  <!-- wp:cover {"url":"/placeholder/cover?repeat"} -->
+  <img src="/placeholder/cover" alt="" />
+  ```
+
+  Themes should include placeholder images in subfolders of `dist/images/_placeholder`. Each subfolder name will be used as a placeholder pool.
+
 - **ShowIncludes**<br>
   A div showing all included theme files will be appended to the page when `WP_DEBUG` is true. To disable it, initialize the class with an array containing: `['showIncludes' => false]`
 

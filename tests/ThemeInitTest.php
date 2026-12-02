@@ -31,6 +31,7 @@ if (!function_exists(__NAMESPACE__ . '\error_log')) {
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Admin\TemplateAudit::class)]
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Core::class)]
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Debug\ShowIncludes::class)]
+#[CoversClass(\IdeasOnPurpose\ThemeInit\Extras\BlockPatternPlaceholderImages::class)]
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Extras\GlobalCommentsDisable::class)]
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Extras\PatternCategory::class)]
 #[CoversClass(\IdeasOnPurpose\ThemeInit\Extras\RemoveJQueryMigrate::class)]
@@ -70,6 +71,10 @@ final class ThemeInitTest extends TestCase
         new ThemeInit();
 
         $this->assertContains(['admin_bar_menu', 'deHowdy'], all_added_filters());
+        $this->assertContains(
+            ['rest_post_dispatch', 'inject_placeholder_images'],
+            all_added_filters(),
+        );
         $this->assertContains(
             ['wp_head', 'adjacent_posts_rel_link_wp_head'],
             all_removed_actions(),

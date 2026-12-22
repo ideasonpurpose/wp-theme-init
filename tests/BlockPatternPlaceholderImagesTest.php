@@ -156,9 +156,11 @@ final class BlockPatternPlaceholderImagesTest extends TestCase
         $first = BlockPatternPlaceholderImages::image('cover');
         $second = BlockPatternPlaceholderImages::image('COVER');
         $third = BlockPatternPlaceholderImages::image('Cover');
+        $fourth = BlockPatternPlaceholderImages::image('cover');
+        $fifth = BlockPatternPlaceholderImages::image('cover');
 
-        $this->assertNotSame($first, $second);
-        $this->assertSame($first, $third);
+        $this->assertCount(4, array_unique([$first, $second, $third, $fourth]));
+        $this->assertSame($first, $fifth);
 
         $repeated = BlockPatternPlaceholderImages::image('cover', true);
         $afterRepeat = BlockPatternPlaceholderImages::image('cover');

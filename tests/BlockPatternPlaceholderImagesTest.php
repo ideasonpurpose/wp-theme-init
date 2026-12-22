@@ -50,6 +50,8 @@ final class BlockPatternPlaceholderImagesTest extends TestCase
 
         touch($this->tmpDir . '/dist/images/_placeholder/cover/one.jpg');
         touch($this->tmpDir . '/dist/images/_placeholder/cover/two.JPEG');
+        touch($this->tmpDir . '/dist/images/_placeholder/cover/three.webp');
+        touch($this->tmpDir . '/dist/images/_placeholder/cover/four.AVIF');
         touch($this->tmpDir . '/dist/images/_placeholder/Hero/banner.Png');
         touch($this->tmpDir . '/dist/images/_placeholder/Hero/ignore.txt');
 
@@ -137,6 +139,8 @@ final class BlockPatternPlaceholderImagesTest extends TestCase
             [
                 '/wp-content/themes/test/dist/images/_placeholder/cover/one.jpg',
                 '/wp-content/themes/test/dist/images/_placeholder/cover/two.JPEG',
+                '/wp-content/themes/test/dist/images/_placeholder/cover/three.webp',
+                '/wp-content/themes/test/dist/images/_placeholder/cover/four.AVIF',
             ],
             $images['cover'],
         );
@@ -245,7 +249,7 @@ final class BlockPatternPlaceholderImagesTest extends TestCase
 
         // Cover pool tokens rotated with ?repeat preserving the first image
         preg_match_all(
-            '~(/wp-content/themes/test/dist/images/_placeholder/cover/(?:one\.jpg|two\.JPEG))~',
+            '~(/wp-content/themes/test/dist/images/_placeholder/cover/(?:one\.jpg|two\.JPEG|three\.webp|four\.AVIF))~',
             $content,
             $matches,
         );

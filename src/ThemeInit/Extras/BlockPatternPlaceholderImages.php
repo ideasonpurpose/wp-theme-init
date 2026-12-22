@@ -51,7 +51,7 @@ class BlockPatternPlaceholderImages
             $key = strtolower($dirName);
             $paths = array_filter(
                 glob($pool . '/*') ?: [],
-                fn($path) => is_file($path) && preg_match('/\.(jpe?g|png)$/i', $path),
+                fn($path) => is_file($path) && preg_match('/\.(jpe?g|png|webp|avif)$/i', $path),
             );
             self::$placeholders[$key] = array_map(
                 fn($path) => wp_make_link_relative(get_theme_file_uri(
